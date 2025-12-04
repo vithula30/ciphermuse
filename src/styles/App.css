@@ -1,0 +1,1355 @@
+﻿/* Ultra-Professional Halloween Theme - Premium Dark UI */
+
+:root {
+  /* ============================================
+     DARK ORANGE COLOR PALETTE
+     ============================================
+     This palette defines the core orange theme colors used throughout
+     the application for buttons, links, and interactive elements.
+     All components should reference these variables for consistency.
+     ============================================ */
+  
+  /* Primary Orange Colors - Dark Orange Theme */
+  --primary-orange: #CC5500;      /* Main button background, primary actions */
+  --secondary-orange: #B84C00;    /* Hover states, secondary emphasis */
+  --dark-orange: #A34400;         /* Pressed/active states, gradients */
+  --accent-orange: #E06000;       /* Highlights, accents, lighter emphasis */
+  
+  /* Deep Professional Backgrounds */
+  --bg-primary: #0A0D18;
+  --bg-secondary: #0F1420;
+  --bg-tertiary: #141824;
+  --bg-elevated: #1A1F2E;
+  
+  /* Refined Text Colors */
+  --text-primary: #E8EDF5;
+  --text-secondary: #B8C5DB;
+  --text-tertiary: #7A8AA3;
+  --text-muted: #4A5568;
+  
+  /* Status Colors - Muted */
+  --success: #0D9668;
+  --error: #DC3545;
+  --warning: #D97706;
+  --info: #2563EB;
+  
+  /* Orange Background Opacity Variations */
+  --orange-bg-subtle: rgba(204, 85, 0, 0.1);    /* Secondary button backgrounds */
+  --orange-bg-medium: rgba(204, 85, 0, 0.2);    /* Hover backgrounds */
+  --orange-bg-strong: rgba(204, 85, 0, 0.3);    /* Active/pressed backgrounds */
+  
+  /* Orange Effect Colors - Glows, Borders, Shadows */
+  --glow-orange: rgba(204, 85, 0, 0.15);        /* Focus rings, subtle glows */
+  --glow-strong: rgba(204, 85, 0, 0.25);        /* Strong emphasis glows */
+  --glow-hover: rgba(204, 85, 0, 0.4);          /* Hover state glows */
+  --border-subtle: rgba(204, 85, 0, 0.08);      /* Subtle borders */
+  --border-medium: rgba(204, 85, 0, 0.15);      /* Standard borders, focus states */
+  --border-strong: rgba(204, 85, 0, 0.3);       /* Emphasized borders */
+  
+  /* Shadow Effects */
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 30px var(--glow-orange);
+  --shadow-orange-sm: 0 4px 16px rgba(204, 85, 0, 0.3);
+  --shadow-orange-md: 0 8px 32px rgba(204, 85, 0, 0.4);
+  --shadow-orange-lg: 0 8px 40px rgba(204, 85, 0, 0.5);
+  
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  background: var(--bg-primary);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(204, 85, 0, 0.04) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(184, 76, 0, 0.04) 0px, transparent 50%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(204, 85, 0, 0.01) 2px,
+      rgba(204, 85, 0, 0.01) 4px
+    );
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(204, 85, 0, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(184, 76, 0, 0.03) 0%, transparent 50%);
+  animation: ambient-glow 15s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes ambient-glow {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Interactive Horror Halloween Background */
+
+/* Halloween Background with Image */
+.halloween-bg-persistent {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: rgba(10, 13, 24, 1);
+}
+
+/* Dark overlay to make content stand out */
+.halloween-bg-persistent::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.6) 50%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+  z-index: 1;
+}
+
+/* Hide persistent background on home page */
+.App:has(.home-premium) .halloween-bg-persistent {
+  display: none;
+}
+
+/* Large Glowing Moon */
+.halloween-bg-persistent .large-moon {
+  position: absolute;
+  top: 8%;
+  right: 12%;
+  width: 180px;
+  height: 180px;
+}
+
+.halloween-bg-persistent .moon-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(204, 85, 0, 0.15) 0%, rgba(204, 85, 0, 0.08) 40%, transparent 70%);
+  border-radius: 50%;
+  animation: moon-pulse 4s ease-in-out infinite;
+}
+
+.halloween-bg-persistent .moon-surface {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 40% 40%, rgba(204, 85, 0, 0.4) 0%, rgba(184, 76, 0, 0.3) 50%, rgba(163, 68, 0, 0.25) 100%);
+  border-radius: 50%;
+  box-shadow: 
+    inset -20px -20px 40px rgba(0, 0, 0, 0.3),
+    0 0 60px rgba(204, 85, 0, 0.4);
+}
+
+.halloween-bg-persistent .moon-surface::before {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  top: 35%;
+  left: 30%;
+}
+
+.halloween-bg-persistent .moon-surface::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 50%;
+  top: 55%;
+  right: 30%;
+}
+
+@keyframes moon-pulse {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* Jack-o'-Lanterns */
+.halloween-bg-persistent .jack-lantern {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  animation: lantern-sway 6s ease-in-out infinite;
+}
+
+.halloween-bg-persistent .lantern-left {
+  bottom: 18%;
+  left: 8%;
+  animation-delay: 0s;
+}
+
+.halloween-bg-persistent .lantern-right {
+  bottom: 25%;
+  right: 10%;
+  animation-delay: 3s;
+}
+
+.halloween-bg-persistent .pumpkin-body {
+  position: absolute;
+  width: 100%;
+  height: 85%;
+  background: linear-gradient(135deg, rgba(204, 85, 0, 0.3) 0%, rgba(184, 76, 0, 0.25) 50%, rgba(163, 68, 0, 0.2) 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  border: 2px solid rgba(204, 85, 0, 0.5);
+  box-shadow: 
+    inset -10px -10px 20px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(204, 85, 0, 0.4);
+}
+
+.halloween-bg-persistent .pumpkin-stem {
+  position: absolute;
+  width: 15px;
+  height: 20px;
+  background: rgba(139, 69, 19, 0.6);
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 3px 3px 0 0;
+}
+
+.halloween-bg-persistent .pumpkin-eye {
+  position: absolute;
+  width: 18px;
+  height: 22px;
+  background: rgba(204, 85, 0, 0.9);
+  top: 35%;
+  clip-path: polygon(50% 0%, 100% 40%, 80% 100%, 20% 100%, 0% 40%);
+  box-shadow: 0 0 20px rgba(204, 85, 0, 0.8);
+  animation: eye-flicker 3s ease-in-out infinite;
+}
+
+.halloween-bg-persistent .eye-left {
+  left: 25%;
+}
+
+.halloween-bg-persistent .eye-right {
+  right: 25%;
+  animation-delay: 1.5s;
+}
+
+.halloween-bg-persistent .pumpkin-mouth {
+  position: absolute;
+  width: 50px;
+  height: 25px;
+  border: 3px solid rgba(204, 85, 0, 0.9);
+  border-top: none;
+  border-radius: 0 0 50% 50%;
+  bottom: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 20px rgba(204, 85, 0, 0.8);
+}
+
+.halloween-bg-persistent .pumpkin-mouth::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 15px;
+  background: rgba(204, 85, 0, 0.9);
+  left: 15%;
+  top: -5px;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+.halloween-bg-persistent .pumpkin-mouth::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 15px;
+  background: rgba(204, 85, 0, 0.9);
+  right: 15%;
+  top: -5px;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+@keyframes lantern-sway {
+  0%, 100% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-10px);
+  }
+}
+
+@keyframes eye-flicker {
+  0%, 90%, 100% {
+    opacity: 1;
+  }
+  93%, 97% {
+    opacity: 0.3;
+  }
+  95% {
+    opacity: 1;
+  }
+}
+
+/* Simple Pumpkins */
+.halloween-bg-persistent .simple-pumpkin {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  animation: pumpkin-bob 8s ease-in-out infinite;
+  filter: drop-shadow(0 4px 16px rgba(204, 85, 0, 0.5));
+}
+
+.halloween-bg-persistent .pumpkin-1 {
+  top: 30%;
+  left: 6%;
+  animation-delay: 0s;
+}
+
+.halloween-bg-persistent .pumpkin-2 {
+  bottom: 15%;
+  right: 8%;
+  animation-delay: 4s;
+}
+
+@keyframes pumpkin-bob {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-25px) rotate(8deg);
+    opacity: 1;
+  }
+}
+
+/* Realistic Flying Bats - Top Area Only */
+.halloween-bg-persistent .realistic-bat {
+  position: absolute;
+  width: 80px;
+  height: 40px;
+  animation: bat-fly-realistic 18s linear infinite;
+  opacity: 0.9;
+}
+
+.halloween-bg-persistent .bat-1 {
+  top: 12%;
+  left: -70px;
+  animation-delay: 0s;
+}
+
+.halloween-bg-persistent .bat-2 {
+  top: 18%;
+  left: -70px;
+  animation-delay: 4.5s;
+}
+
+.halloween-bg-persistent .bat-3 {
+  top: 24%;
+  left: -70px;
+  animation-delay: 9s;
+}
+
+.halloween-bg-persistent .bat-4 {
+  top: 30%;
+  left: -70px;
+  animation-delay: 13.5s;
+}
+
+@keyframes bat-fly-realistic {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  100% {
+    transform: translateX(calc(100vw + 140px)) translateY(-30px);
+  }
+}
+
+/* Ground Fog */
+.halloween-bg-persistent .ground-fog {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to top, 
+    rgba(204, 85, 0, 0.12) 0%, 
+    rgba(204, 85, 0, 0.08) 30%, 
+    rgba(204, 85, 0, 0.04) 60%, 
+    transparent 100%);
+  animation: fog-roll 20s ease-in-out infinite;
+}
+
+@keyframes fog-roll {
+  0%, 100% {
+    opacity: 0.7;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(30px);
+  }
+}
+
+/* Atmospheric Glow */
+.halloween-bg-persistent .atmos-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 100%, rgba(204, 85, 0, 0.08) 0%, transparent 60%);
+  animation: atmos-pulse 10s ease-in-out infinite;
+}
+
+@keyframes atmos-pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Dark Textured Base */
+.halloween-bg-persistent .dark-texture {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.03) 2px, rgba(0, 0, 0, 0.03) 4px),
+    repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 0, 0, 0.03) 2px, rgba(0, 0, 0, 0.03) 4px);
+  opacity: 0.5;
+}
+
+/* Atmospheric Lighting */
+.halloween-bg-persistent .atmospheric-light {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  animation: light-pulse 8s ease-in-out infinite;
+}
+
+.halloween-bg-persistent .light-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(204, 85, 0, 0.15) 0%, transparent 70%);
+  top: -15%;
+  left: -10%;
+  animation-delay: 0s;
+}
+
+.halloween-bg-persistent .light-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(184, 76, 0, 0.12) 0%, transparent 70%);
+  bottom: -10%;
+  right: -8%;
+  animation-delay: -4s;
+}
+
+.halloween-bg-persistent .light-3 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(163, 68, 0, 0.1) 0%, transparent 70%);
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -2s;
+}
+
+@keyframes light-pulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+/* Smoke/Fog Effect */
+.halloween-bg-persistent .smoke-effect {
+  position: absolute;
+  width: 200%;
+  height: 50%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(204, 85, 0, 0.04) 25%, 
+    rgba(204, 85, 0, 0.06) 50%, 
+    rgba(204, 85, 0, 0.04) 75%, 
+    transparent 100%);
+  animation: smoke-drift 30s linear infinite;
+}
+
+.halloween-bg-persistent .smoke-1 {
+  bottom: 0;
+  animation-delay: 0s;
+  opacity: 0.7;
+}
+
+.halloween-bg-persistent .smoke-2 {
+  bottom: 10%;
+  animation-delay: -10s;
+  opacity: 0.5;
+}
+
+.halloween-bg-persistent .smoke-3 {
+  bottom: 20%;
+  animation-delay: -20s;
+  opacity: 0.3;
+}
+
+@keyframes smoke-drift {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+/* Bokeh Light Particles */
+.halloween-bg-persistent .bokeh-light {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(204, 85, 0, 0.6) 0%, rgba(204, 85, 0, 0.2) 40%, transparent 70%);
+  filter: blur(8px);
+  animation: bokeh-float 15s ease-in-out infinite;
+}
+
+.halloween-bg-persistent .bokeh-1 {
+  width: 80px;
+  height: 80px;
+  top: 20%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.halloween-bg-persistent .bokeh-2 {
+  width: 60px;
+  height: 60px;
+  top: 50%;
+  left: 75%;
+  animation-delay: -3s;
+}
+
+.halloween-bg-persistent .bokeh-3 {
+  width: 100px;
+  height: 100px;
+  top: 70%;
+  left: 25%;
+  animation-delay: -6s;
+}
+
+.halloween-bg-persistent .bokeh-4 {
+  width: 70px;
+  height: 70px;
+  top: 35%;
+  right: 20%;
+  animation-delay: -9s;
+}
+
+.halloween-bg-persistent .bokeh-5 {
+  width: 90px;
+  height: 90px;
+  bottom: 25%;
+  right: 10%;
+  animation-delay: -12s;
+}
+
+.halloween-bg-persistent .bokeh-6 {
+  width: 65px;
+  height: 65px;
+  top: 60%;
+  left: 50%;
+  animation-delay: -7s;
+}
+
+@keyframes bokeh-float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-30px) scale(1.1);
+    opacity: 0.7;
+  }
+}
+
+/* Film Grain Overlay */
+.halloween-bg-persistent .film-grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  animation: grain-shift 0.5s steps(10) infinite;
+}
+
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -5%); }
+  20% { transform: translate(-10%, 5%); }
+  30% { transform: translate(5%, -10%); }
+  40% { transform: translate(-5%, 10%); }
+  50% { transform: translate(10%, 5%); }
+  60% { transform: translate(5%, -5%); }
+  70% { transform: translate(-10%, -10%); }
+  80% { transform: translate(10%, -5%); }
+  90% { transform: translate(-5%, 5%); }
+}
+
+/* Photo Vignette */
+.halloween-bg-persistent .photo-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 20%, rgba(10, 13, 24, 0.4) 70%, rgba(10, 13, 24, 0.8) 100%);
+  pointer-events: none;
+}
+
+/* Floating Pumpkins */
+.halloween-bg-persistent .pumpkin-float {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  animation: pumpkin-bob 8s ease-in-out infinite;
+  filter: drop-shadow(0 4px 16px rgba(204, 85, 0, 0.5));
+}
+
+.halloween-bg-persistent .pumpkin-1 {
+  top: 30%;
+  left: 6%;
+  animation-delay: 0s;
+}
+
+.halloween-bg-persistent .pumpkin-2 {
+  bottom: 15%;
+  right: 8%;
+  animation-delay: 4s;
+}
+
+@keyframes pumpkin-bob {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-25px) rotate(8deg);
+    opacity: 1;
+  }
+}
+
+/* Halloween Moon */
+.halloween-bg-persistent .halloween-moon {
+  position: absolute;
+  top: 8%;
+  right: 10%;
+  width: 150px;
+  height: 150px;
+  animation: moon-glow 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(204, 85, 0, 0.5));
+}
+
+@keyframes moon-glow {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* Gradient Blobs */
+.halloween-bg-persistent .gradient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.3;
+  animation: blob-float 20s ease-in-out infinite;
+}
+
+.halloween-bg-persistent .blob-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(204, 85, 0, 0.4), transparent);
+  top: -10%;
+  left: -5%;
+}
+
+.halloween-bg-persistent .blob-2 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(184, 76, 0, 0.3), transparent);
+  bottom: -10%;
+  right: -5%;
+  animation-delay: -10s;
+}
+
+@keyframes blob-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(40px, -40px) scale(1.05);
+  }
+  66% {
+    transform: translate(-30px, 30px) scale(0.95);
+  }
+}
+
+/* Fog Layer */
+.halloween-bg-persistent .fog-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(204, 85, 0, 0.06), transparent);
+  animation: fog-drift 15s ease-in-out infinite;
+}
+
+@keyframes fog-drift {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateX(30px);
+  }
+}
+
+/* Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+  border-radius: 5px;
+  border: 2px solid var(--bg-secondary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--secondary-orange) 0%, var(--primary-orange) 100%);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 0 10px rgba(217, 118, 66, 0.3);
+}
+
+/* Spooky Halloween Card Styles */
+.card {
+  background: 
+    linear-gradient(135deg, rgba(20, 15, 10, 0.95) 0%, rgba(30, 20, 15, 0.9) 100%),
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.1) 2px, rgba(0, 0, 0, 0.1) 4px);
+  border-radius: 12px;
+  padding: 2.5rem;
+  border: 2px solid rgba(204, 85, 0, 0.15);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 15px 50px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary-orange), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary-orange), transparent);
+  opacity: 0.5;
+  transition: opacity var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-medium);
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.7),
+    0 0 40px rgba(217, 118, 66, 0.15),
+    inset 0 1px 0 rgba(217, 118, 66, 0.1);
+  background: linear-gradient(135deg, rgba(20, 24, 36, 0.9) 0%, rgba(26, 31, 46, 0.9) 100%);
+}
+
+.card:hover::before {
+  opacity: 0.3;
+}
+
+/* Ultra-Premium Buttons */
+.btn {
+  padding: 1rem 2.5rem;
+  border: none;
+  border-radius: 14px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.3px;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+  color: white;
+  box-shadow: 
+    0 4px 16px rgba(217, 118, 66, 0.15),
+    0 0 10px rgba(217, 118, 66, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(217, 118, 66, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+  transform: translate(-50%, -50%);
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1), height 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 
+    0 8px 32px rgba(217, 118, 66, 0.2),
+    0 0 12px rgba(217, 118, 66, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background: linear-gradient(135deg, var(--secondary-orange) 0%, var(--primary-orange) 100%);
+}
+
+.btn-primary:active::after {
+  width: 400px;
+  height: 400px;
+  opacity: 1;
+  transition: width 0s, height 0s, opacity 0s;
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: rgba(255, 107, 53, 0.1);
+  color: var(--primary-orange);
+  border: 2px solid var(--primary-orange);
+  box-shadow: 0 4px 16px rgba(255, 107, 53, 0.1), 0 0 8px rgba(255, 107, 53, 0.08);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 107, 53, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(255, 107, 53, 0.2);
+}
+
+/* Ultra-Premium Input Fields */
+.input-group {
+  margin-bottom: 1.75rem;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 0.625rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.5px;
+}
+
+.input-field,
+.textarea-field,
+.select-field {
+  width: 100%;
+  padding: 1.125rem 1.25rem;
+  background: rgba(10, 13, 24, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  transition: all var(--transition-base);
+  font-family: inherit;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.input-field::placeholder,
+.textarea-field::placeholder {
+  color: var(--text-muted);
+}
+
+.input-field:hover,
+.textarea-field:hover,
+.select-field:hover {
+  border-color: var(--border-medium);
+  background: rgba(15, 20, 32, 0.7);
+  transform: translateY(-1px);
+  box-shadow: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(217, 118, 66, 0.1);
+}
+
+.input-field:focus,
+.textarea-field:focus,
+.select-field:focus {
+  outline: none;
+  border-color: var(--border-medium);
+  background: rgba(15, 20, 32, 0.8);
+  box-shadow: 
+    0 0 0 3px var(--glow-orange),
+    inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.textarea-field {
+  min-height: 140px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Ultra-Premium Select Dropdown */
+.select-field {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath fill='%23FF6B35' d='M7 10L2 5h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.25rem center;
+  padding-right: 3.5rem;
+}
+
+/* File Upload */
+.file-upload {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.file-upload-input {
+  display: none;
+}
+
+.file-upload-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--bg-primary);
+  border: 2px dashed var(--border-subtle);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--text-secondary);
+}
+
+.file-upload-label:hover {
+  border-color: var(--primary-orange);
+  background: var(--bg-tertiary);
+}
+
+/* Ultra-Premium Loading Spinner */
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--bg-tertiary);
+  border-top-color: var(--primary-orange);
+  border-right-color: var(--secondary-orange);
+  border-radius: 50%;
+  animation: spin 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Professional Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--glow-orange);
+  }
+  50% {
+    box-shadow: 0 0 40px var(--glow-strong);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide-in {
+  animation: slideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scale-in {
+  animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Result Display */
+.result-container {
+  margin-top: 2rem;
+  padding: 2rem;
+  background: rgba(21, 27, 46, 0.7);
+  border-radius: 16px;
+  border-left: 4px solid var(--primary-orange);
+  border: 1px solid rgba(255, 107, 53, 0.25);
+  animation: fadeIn 0.6s ease-out;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.result-title {
+  color: var(--primary-orange);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  margin-bottom: 0.75rem;
+}
+
+.result-label {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.result-value {
+  color: var(--text-primary);
+  font-weight: 500;
+  font-family: 'Courier New', monospace;
+}
+
+/* Audio/Video Player */
+.media-player {
+  width: 100%;
+  margin-top: 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+audio, video {
+  width: 100%;
+  outline: none;
+}
+
+/* Image Preview */
+.image-preview {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 16px;
+  margin-top: 1rem;
+  box-shadow: 0 8px 32px var(--shadow-dark);
+  transition: transform 0.3s ease;
+}
+
+.image-preview:hover {
+  transform: scale(1.02);
+}
+
+/* Grid Layouts */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 1rem;
+  }
+  
+  .card {
+    padding: 1.5rem;
+  }
+  
+  .btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+  }
+  
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Utility Classes */
+.text-center {
+  text-align: center;
+}
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mb-4 { margin-bottom: 2rem; }
+
+.text-orange { color: var(--primary-orange); }
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+
+
+/* Varied Interactive Effects */
+
+/* Pulse Effect for Primary Actions */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 
+      0 4px 16px rgba(204, 85, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    box-shadow: 
+      0 4px 24px rgba(204, 85, 0, 0.5),
+      0 0 30px rgba(204, 85, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Floating Animation for Cards */
+@keyframes float-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Shimmer Effect */
+@keyframes shimmer-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Border Glow Animation */
+@keyframes border-glow {
+  0%, 100% {
+    border-color: var(--border-subtle);
+  }
+  50% {
+    border-color: var(--border-medium);
+  }
+}
+
+/* Enhanced Button Ripple */
+.btn-secondary {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-secondary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(204, 85, 0, 0.15);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-secondary:hover::before {
+  opacity: 1;
+}
+
+.btn-secondary:hover {
+  background: rgba(204, 85, 0, 0.2);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 24px rgba(204, 85, 0, 0.3);
+  border-color: var(--border-medium);
+}
+
+
+/* Ensure body and html cover full viewport */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+.App {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+}

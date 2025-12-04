@@ -1,0 +1,7 @@
+.qodo
+models/
+node_modules/
+_pycache__/
+*.pyc
+*.log
+.vscode/
