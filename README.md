@@ -42,9 +42,9 @@ models/
 ```
 
 **Model Sources:**
-- Stable Diffusion v1.5: [Hugging Face](https://huggingface.co/runwayml/stable-diffusion-v1-5)
-- MSE VAE: [Hugging Face](https://huggingface.co/stabilityai/sd-vae-ft-mse)
-- SwinIR: [Official Repository](https://github.com/JingyunLiang/SwinIR)
+- Stable Diffusion v1.5: [Hugging Face](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/tree/main)
+- MSE VAE: [Hugging Face]([https://huggingface.co/stabilityai/sd-vae-ft-mse](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5/tree/main))
+- SwinIR: [Official Repository]([https://github.com/JingyunLiang/SwinIR](https://huggingface.co/rocca/swin-ir-onnx/tree/main))
 - MusicGen: Auto-downloaded from Hugging Face
 
 3. Run the server:
